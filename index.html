@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stripe Checkout Demo · 4webHUB</title>
+  <link rel="stylesheet" href="https://unpkg.com/@adminkit/core@3.4.0/dist/css/app.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+      color: #334155;
+    }
+    .hero-card {
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    .schema-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column justify-content-between min-vh-100">
+
+  <main class="container py-5 my-auto" style="max-width: 900px;">
+    <div class="card hero-card">
+      <div class="card-body p-4 p-md-5">
+
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <span class="badge bg-warning text-dark">SANDBOX DEMO</span>
+          <span class="badge bg-light text-dark border">PHP + MariaDB/MySQL + Stripe Checkout</span>
+          <span class="badge bg-light text-dark border">EUR</span>
+        </div>
+
+        <h1 class="h2 fw-bold mb-3">Stripe Checkout Demo</h1>
+        <p class="text-muted fs-6 mb-4">
+          A lightweight demonstration of a direct EUR Stripe Checkout flow backed by a <code>demostripecheckout_db</code> database with two tables: <code>admins</code> for panel authentication and <code>payments</code> for storing Checkout session IDs (<code>cs_test_...</code>), amounts in cents, currencies, and payment statuses (<code>pending</code>, <code>paid</code>, <code>failed</code>).
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a href="/demostripecheckout/pay.php" class="btn btn-primary btn-lg">
+            Try Checkout Form
+          </a>
+          <a href="/demostripecheckout/admin/" class="btn btn-outline-secondary btn-lg">
+            Open Demo Admin
+          </a>
+          <a href="https://stripesuite.4webhub.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-lg">
+            Full Suite Demo ↗
+          </a>
+        </div>
+
+        <hr class="my-4" />
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h2 class="h6 fw-bold text-uppercase text-muted mb-2">What This Demo Includes</h2>
+            <ul class="mb-0 small text-secondary lh-lg">
+              <li><strong>Checkout Flow:</strong> Creates a Stripe Checkout Session in <code>EUR</code> (stored as integer cents) and redirects to Stripe.</li>
+              <li><strong>Payment Tracking:</strong> Records <code>payment_type</code> (<code>checkout</code> / <code>intent</code>), <code>stripe_id</code>, optional <code>email</code>, <code>amount</code>, <code>currency</code>, <code>status</code>, and <code>created_at</code>.</li>
+              <li><strong>Verification &amp; Admin:</strong> Updates payment status on return and provides a basic admin table to review, mark paid, or delete records.</li>
+            </ul>
+          </div>
+
+          <div class="col-md-6">
+            <h2 class="h6 fw-bold text-uppercase text-muted mb-2">Database Scope (<code>demostripecheckout_db</code>)</h2>
+            <div class="schema-box p-3">
+              <div><strong>admins</strong>: <code>id</code>, <code>email</code>, <code>password_hash</code>, <code>created_at</code></div>
+              <div class="mt-2"><strong>payments</strong>: <code>id</code>, <code>payment_type</code>, <code>stripe_id</code>, <code>email</code>, <code>amount</code>, <code>currency</code>, <code>status</code>, <code>created_at</code></div>
+              <div class="mt-2 text-info">Full invoicing, line items, tips, fees, SMTP, and WAF live in <strong>Stripe Payment Suite</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top bg-white py-3 text-center small text-muted">
+    <div class="container">
+      <a href="/demostripecheckout/pay.php" class="text-decoration-none">Checkout</a> &middot;
+      <a href="/demostripecheckout/admin/" class="text-decoration-none">Admin Panel</a> &middot;
+      <a href="https://stripesuite.4webhub.com/" target="_blank" rel="noopener noreferrer" class="text-decoration-none">Stripe Payment Suite Demo</a> &middot;
+      <a href="https://4webhub.com" target="_blank" rel="noopener noreferrer" class="text-decoration-none">4webHUB</a>
+    </div>
+  </footer>
+
+</body>
+</html>
+
